@@ -55,33 +55,64 @@
     <div class="col-lg-10">
         <h3 class="text-center mb-4">Pricing</h3>
         <div class="row g-4">
-            {% for key, tier in tiers.items() %}
+            <!-- Free -->
             <div class="col-md-4">
-                <div class="card h-100 {% if key == 'pro' %}border-primary{% endif %}">
-                    {% if key == 'pro' %}
-                    <div class="card-header bg-primary text-white text-center">
-                        <strong>Most Popular</strong>
-                    </div>
-                    {% endif %}
+                <div class="card h-100">
                     <div class="card-body">
-                        <h5 class="card-title">{{ tier.name }}</h5>
-                        <h2 class="mb-3">
-                            {% if tier.price == 0 %}Free{% else %}${{ tier.price }}<small class="text-muted">/mo</small>{% endif %}
-                        </h2>
+                        <h5 class="card-title">Free</h5>
+                        <h2 class="mb-3">$0</h2>
                         <ul class="list-unstyled">
-                            {% for feature in tier.features %}
-                            <li class="mb-2">&#10003; {{ feature }}</li>
-                            {% endfor %}
+                            <li class="mb-2">&#10003; 3 searches per day</li>
+                            <li class="mb-2">&#10003; Access to all job boards</li>
                         </ul>
                     </div>
                     <div class="card-footer bg-transparent">
-                        <a href="/register" class="btn {% if key == 'pro' %}btn-primary{% else %}btn-outline-primary{% endif %} w-100">
-                            Get Started
-                        </a>
+                        <a href="/register" class="btn btn-outline-primary w-100">Get Started</a>
                     </div>
                 </div>
             </div>
-            {% endfor %}
+            <!-- Pro -->
+            <div class="col-md-4">
+                <div class="card h-100 border-primary">
+                    <div class="card-header bg-primary text-white text-center">
+                        <strong>Most Popular</strong>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Pro</h5>
+                        <h2 class="mb-1">$19<small class="text-muted">/mo</small></h2>
+                        <p class="text-success small">or $99/year</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">&#10003; Unlimited searches</li>
+                            <li class="mb-2">&#10003; Daily email alerts</li>
+                            <li class="mb-2">&#10003; Priority support</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="/register" class="btn btn-primary w-100">Get Started</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Lifetime -->
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-header bg-dark text-white text-center">
+                        <strong>Best Value</strong>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Lifetime</h5>
+                        <h2 class="mb-1">$149</h2>
+                        <p class="text-success small">one-time payment</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">&#10003; Everything in Pro</li>
+                            <li class="mb-2">&#10003; Lifetime access</li>
+                            <li class="mb-2">&#10003; All future updates</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="/register" class="btn btn-dark w-100">Get Started</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

@@ -49,22 +49,25 @@ SUBSCRIPTION_TIERS = {
     "free": {
         "name": "Free",
         "price": 0,
+        "price_yearly": 0,
         "searches_per_day": 3,
         "alerts": False,
-        "features": ["3 searches per day", "Access to all job boards"]
+        "features": ["3 searches per day", "Access to all job boards", "Browse top quant firms"]
     },
     "pro": {
         "name": "Pro",
-        "price": 9.99,
+        "price": 19,
+        "price_yearly": 99,
         "searches_per_day": -1,  # unlimited
         "alerts": True,
-        "features": ["Unlimited searches", "Daily email alerts", "All job boards", "Search history"]
+        "features": ["Unlimited searches", "Daily email alerts", "All job boards", "Search history", "Priority support"]
     },
-    "team": {
-        "name": "Team",
-        "price": 24.99,
+    "lifetime": {
+        "name": "Lifetime",
+        "price": 149,
+        "price_yearly": None,  # one-time
         "searches_per_day": -1,
         "alerts": True,
-        "features": ["Everything in Pro", "Up to 5 team members", "Shared job tracking", "Priority support"]
+        "features": ["Everything in Pro", "One-time payment", "Lifetime access", "All future updates"]
     }
 }
