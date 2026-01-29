@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h2>Choose Your Plan</h2>
+    <p class="text-muted">Unlock unlimited searches and daily alerts</p>
+</div>
+
+<div class="row justify-content-center g-4">
+    {% for key, tier in tiers.items() %}
+    <div class="col-md-4">
+        <div class="card h-100 {% if key == 'pro' %}border-primary shadow{% else %}shadow-sm{% endif %}">
+            {% if key == 'pro' %}
+            <div class="card-header bg-primary text-white text-center py-2">
+                <strong>Most Popular</strong>
+            </div>
+            {% endif %}
+            <div class="card-body">
+                <h4 class="card-title">{{ tier.name }}</h4>
+                <div class="mb-4">
+                    <span class="display-5 fw-bold">
+                        {% if tier.price == 0 %}$0{% else %}${{ tier.price }}{% endif %}
+                    </span>
+                    {% if tier.price > 0 %}<span class="text-muted">/month</span>{% endif %}
+                </div>
+
+                <ul class="list-unstyled mb-4">
+                    {% for feature in tier.features %}
+                    <li class="mb-2">
+                        <span class="text-success me-2">&#10003;</span>
+                        {{ feature }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-4">
+                {% if key == 'free' %}
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.subscription_tier == 'free' %}
+                        <button class="btn btn-outline-secondary w-100" disabled>Current Plan</button>
+                        {% else %}
+                        <button class="btn btn-outline-secondary w-100" disabled>Free Tier</button>
+                        {% endif %}
+                    {% else %}
+                    <a href="/register" class="btn btn-outline-primary w-100">Get Started</a>
+                    {% endif %}
+                {% else %}
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.subscription_tier == key %}
+                        <button class="btn btn-success w-100" disabled>Current Plan</button>
+                        {% else %}
+                        <form action="/create-checkout-session" method="POST">
+                            <input type="hidden" name="tier" value="{{ key }}">
+                            <button type="submit" class="btn {% if key == 'pro' %}btn-primary{% else %}btn-outline-primary{% endif %} w-100">
+                                Upgrade to {{ tier.name }}
+                            </button>
+                        </form>
+                        {% endif %}
+                    {% else %}
+                    <a href="/register" class="btn {% if key == 'pro' %}btn-primary{% else %}btn-outline-primary{% endif %} w-100">
+                        Get Started
+                    </a>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="text-center mt-5">
+    <h5>Questions?</h5>
+    <p class="text-muted">
+        All plans include access to 12+ job boards and 18 top firm career pages.<br>
+        Cancel anytime. No long-term commitment.
+    </p>
+</div>
+{% endblock %}

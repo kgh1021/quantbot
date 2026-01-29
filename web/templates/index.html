@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Search{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Quant Finance Job Search</h4>
+            </div>
+            <div class="card-body">
+                <form action="/search" method="POST">
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Role</label>
+                        <select class="form-select" id="role" name="role">
+                            {% for role in roles %}
+                            <option value="{{ role }}">{{ role }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" class="form-control" id="location" name="location"
+                               placeholder="e.g., New York, London, Remote">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="experience" class="form-label">Experience Level</label>
+                        <select class="form-select" id="experience" name="experience">
+                            {% for key, value in experience_levels.items() %}
+                            <option value="{{ key }}">{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="keywords" class="form-label">Additional Keywords</label>
+                        <input type="text" class="form-control" id="keywords" name="keywords"
+                               placeholder="e.g., Python, ML, Options, C++">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        Search Jobs
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4 shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Links: Top Quant Firms</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-wrap gap-2">
+                    {% for firm, url in top_firms.items() %}
+                    <a href="{{ url }}" target="_blank" class="btn btn-outline-secondary btn-sm">
+                        {{ firm.replace('_', ' ').title() }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

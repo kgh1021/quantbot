@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h4>Welcome back, {{ current_user.name or current_user.email }}!</h4>
+        <p class="text-muted">
+            Plan: <strong>{{ tier_info.name }}</strong>
+            {% if tier_info.searches_per_day > 0 %}
+            | Searches today: {{ searches_used }}/{{ tier_info.searches_per_day }}
+            {% else %}
+            | Unlimited searches
+            {% endif %}
+            {% if current_user.subscription_tier == 'free' %}
+            <a href="/pricing" class="ms-2">Upgrade to Pro</a>
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Search Quant Jobs</h5>
+            </div>
+            <div class="card-body">
+                <form action="/search" method="POST">
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Role</label>
+                        <select class="form-select" id="role" name="role">
+                            {% for role in roles %}
+                            <option value="{{ role }}">{{ role }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" class="form-control" id="location" name="location"
+                               placeholder="e.g., New York, London, Remote">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="experience" class="form-label">Experience Level</label>
+                        <select class="form-select" id="experience" name="experience">
+                            {% for key, value in experience_levels.items() %}
+                            <option value="{{ key }}">{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="keywords" class="form-label">Additional Keywords</label>
+                        <input type="text" class="form-control" id="keywords" name="keywords"
+                               placeholder="e.g., Python, ML, Options, C++">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        Search Jobs
+                    </button>
+                    {% if tier_info.searches_per_day > 0 %}
+                    <small class="text-muted d-block text-center mt-2">
+                        {{ tier_info.searches_per_day - searches_used }} searches remaining today
+                    </small>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h6 class="mb-0">Quick Links</h6>
+            </div>
+            <div class="card-body">
+                <a href="/alerts" class="btn btn-outline-primary w-100 mb-2">
+                    Manage Alerts
+                    {% if not tier_info.alerts %}
+                    <span class="badge bg-warning">Pro</span>
+                    {% endif %}
+                </a>
+                <a href="/boards" class="btn btn-outline-secondary w-100 mb-2">
+                    Browse Job Boards
+                </a>
+                {% if current_user.subscription_tier == 'free' %}
+                <a href="/pricing" class="btn btn-success w-100">
+                    Upgrade to Pro
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h6 class="mb-0">Top Firms Hiring</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-wrap gap-1">
+                    {% for firm, url in top_firms.items() %}
+                    {% if loop.index <= 8 %}
+                    <a href="{{ url }}" target="_blank" class="btn btn-outline-secondary btn-sm">
+                        {{ firm.replace('_', ' ').title() }}
+                    </a>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                <a href="/boards" class="small d-block mt-2">View all 18+ firms</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

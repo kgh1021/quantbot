@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Results{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="/" class="btn btn-outline-secondary">&larr; New Search</a>
+    <span class="ms-3 text-muted">
+        Searched: {{ search_params.role }}
+        {% if search_params.location %} in {{ search_params.location }}{% endif %}
+        {% if search_params.keywords %} ({{ search_params.keywords }}){% endif %}
+    </span>
+</div>
+
+{% if results.error %}
+<div class="alert alert-danger">
+    <strong>Error:</strong> {{ results.error }}
+</div>
+{% endif %}
+
+{% if results.search_summary %}
+<div class="alert alert-info">
+    {{ results.search_summary }}
+</div>
+{% endif %}
+
+{% set jobs = results.get('jobs', []) %}
+
+{% if jobs %}
+<h4 class="mb-3">Found {{ jobs|length }} Opportunities</h4>
+
+<div class="row">
+    {% for job in jobs %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header">
+                <h5 class="card-title mb-0">{{ job.title }}</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">
+                    <strong>{{ job.company }}</strong><br>
+                    <span class="text-muted">{{ job.location }}</span>
+                </p>
+
+                {% if job.salary %}
+                <p class="text-success fw-bold">{{ job.salary }}</p>
+                {% endif %}
+
+                <p class="card-text">{{ job.description }}</p>
+
+                {% if job.requirements %}
+                <div class="mb-3">
+                    <strong>Requirements:</strong>
+                    <ul class="small mb-0">
+                        {% for req in job.requirements[:4] %}
+                        <li>{{ req }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                {% if job.url %}
+                <a href="{{ job.url }}" target="_blank" class="btn btn-primary btn-sm">
+                    Apply / View
+                </a>
+                {% endif %}
+                {% if job.posted %}
+                <span class="text-muted small float-end">{{ job.posted }}</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-warning">
+    <h5>No jobs found</h5>
+    <p>Try broadening your search criteria or checking different keywords.</p>
+</div>
+{% endif %}
+{% endblock %}

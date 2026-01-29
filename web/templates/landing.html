@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}AI-Powered Quant Job Search{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold">Find Your Next Quant Role</h1>
+    <p class="lead text-muted mb-4">
+        AI-powered job search for Quantitative Finance careers.<br>
+        Search 12+ job boards and 18 top firms in seconds.
+    </p>
+    <div class="d-flex justify-content-center gap-3 mb-5">
+        <a href="/register" class="btn btn-primary btn-lg px-4">Get Started Free</a>
+        <a href="/login" class="btn btn-outline-secondary btn-lg px-4">Login</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="display-6 mb-3">&#128269;</div>
+                <h5 class="card-title">AI-Powered Search</h5>
+                <p class="card-text text-muted">
+                    Claude AI searches real-time job listings from company career pages, LinkedIn, Indeed, and more.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="display-6 mb-3">&#128200;</div>
+                <h5 class="card-title">Top Quant Firms</h5>
+                <p class="card-text text-muted">
+                    Direct access to careers at Citadel, Two Sigma, Jane Street, DE Shaw, and 15+ more top firms.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="display-6 mb-3">&#128276;</div>
+                <h5 class="card-title">Daily Alerts</h5>
+                <p class="card-text text-muted">
+                    Set up alerts and get new job matches delivered to your inbox every morning.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center mb-5">
+    <div class="col-lg-10">
+        <h3 class="text-center mb-4">Pricing</h3>
+        <div class="row g-4">
+            {% for key, tier in tiers.items() %}
+            <div class="col-md-4">
+                <div class="card h-100 {% if key == 'pro' %}border-primary{% endif %}">
+                    {% if key == 'pro' %}
+                    <div class="card-header bg-primary text-white text-center">
+                        <strong>Most Popular</strong>
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ tier.name }}</h5>
+                        <h2 class="mb-3">
+                            {% if tier.price == 0 %}Free{% else %}${{ tier.price }}<small class="text-muted">/mo</small>{% endif %}
+                        </h2>
+                        <ul class="list-unstyled">
+                            {% for feature in tier.features %}
+                            <li class="mb-2">&#10003; {{ feature }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="/register" class="btn {% if key == 'pro' %}btn-primary{% else %}btn-outline-primary{% endif %} w-100">
+                            Get Started
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="text-center py-4 bg-light rounded">
+    <h4>Trusted Job Boards We Search</h4>
+    <p class="text-muted">OpenQuant, WallStreetQuants, Simplify Jobs, LinkedIn, Indeed, Glassdoor, and more</p>
+    <a href="/boards" class="btn btn-outline-secondary">View All Job Boards</a>
+</div>
+{% endblock %}
